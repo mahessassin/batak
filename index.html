@@ -173,7 +173,7 @@
  --soft:light-dark(#776158,#b9a69c);--line:light-dark(#eadcd2,#3a2e2a);--hover:light-dark(#f5ece5,#29201d);
  --aks:light-dark(#2b1d18,#f5ece6);
  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;
- --kawung:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%232b1d18' stroke-opacity='.06' stroke-width='1'%3E%3Cellipse cx='24' cy='10' rx='7' ry='10'/%3E%3Cellipse cx='24' cy='38' rx='7' ry='10'/%3E%3Cellipse cx='10' cy='24' rx='10' ry='7'/%3E%3Cellipse cx='38' cy='24' rx='10' ry='7'/%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+ --kawung:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%232b1d18' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M0 10L6 4 12 10 18 4 24 10 30 4 36 10 42 4 48 10'/%3E%3Cpath d='M14 30a5 5 0 1 1 10 0a5 5 0 1 0 10 0'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
@@ -776,10 +776,10 @@ Somba marhula-hula, elek marboru, manat mardongan tubu.</textarea>
           <span class="kecil">Pola</span>
           <div class="pola" id="g-pola" role="group" aria-label="Pola latar">
             <button type="button" data-pola="tidak" aria-pressed="true"><i></i>Tanpa</button>
-            <button type="button" data-pola="keris" aria-pressed="false"><i></i>Keris</button>
-            <button type="button" data-pola="parang" aria-pressed="false"><i></i>Parang</button>
-            <button type="button" data-pola="kawung" aria-pressed="false"><i></i>Kawung</button>
-            <button type="button" data-pola="truntum" aria-pressed="false"><i></i>Truntum</button>
+            <button type="button" data-pola="gorga" aria-pressed="false"><i></i>Gorga</button>
+            <button type="button" data-pola="ipon" aria-pressed="false"><i></i>Ipon-ipon</button>
+            <button type="button" data-pola="ulos" aria-pressed="false"><i></i>Ulos</button>
+            <button type="button" data-pola="desa" aria-pressed="false"><i></i>Desa na ualu</button>
             <button type="button" data-pola="aksara" aria-pressed="false"><i></i>Aksara</button>
           </div>
           <div class="dua-kolom" id="g-pola-atur" hidden>
@@ -1573,7 +1573,9 @@ Somba marhula-hula, elek marboru, manat mardongan tubu.</textarea>
       s.src = P.berkas; s.onload = ok; s.onerror = gagal; document.head.appendChild(s);
     }).then(() => { pratinjauPola(); gambar(); }).catch(() => { P.muat = null; });
   };
-  const SUDUT_POLA = { parang: -45 };
+  const SUDUT_POLA = {};
+  // Gambar di sembilan posisi agar ubin bersambung tanpa jahitan
+  const ulang = (x, w, h, f) => { for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { x.save(); x.translate(dx, dy); f(); x.restore(); } };
   const ubinPola = (jenis, warna, sk) => {
     const kunci = jenis + warna + sk.toFixed(3);
     if (ubinCache.has(kunci)) return ubinCache.get(kunci);
@@ -1587,52 +1589,32 @@ Somba marhula-hula, elek marboru, manat mardongan tubu.</textarea>
       const w = Math.max(8, Math.round(P.lebar * sk)), h = Math.round(w * P.h / P.w);
       c.width = w; c.height = h; x.fillStyle = warna;
       x.scale(w / P.w, h / P.h); x.translate(-P.x0, -P.y0); x.fill(P.path, 'evenodd');
-    } else if (jenis === 'keris') {
-      const w = Math.round(120 * sk), h = Math.round(235 * sk), k = .2 * sk;
-      c.width = w; c.height = h; x.fillStyle = warna;
-      const satu = (cx, cy, balik, sudut) => {
-        for (const dy of [-h, 0, h]) for (const dx of [-w, 0, w]) {
-          x.save(); x.translate(cx + dx, cy + dy); x.rotate(sudut); if (balik) x.scale(-1, 1);
-          x.scale(k, k); x.translate(-262, -420); x.fill(kerisPath); x.restore();
-        }
-      };
-      satu(w * .25, h * .3, false, -.22);
-      satu(w * .75, h * .8, true, .22);
-    } else if (jenis === 'parang') {
-      // Parang: deretan lengkung S yang miring (diputar lewat SUDUT_POLA), diselingi mlinjon
-      const t = Math.round(84 * sk);
-      c.width = t; c.height = t; x.lineCap = 'round';
-      for (const d of [-t, 0, t]) {
-        x.lineWidth = t * .13;
-        x.beginPath(); x.moveTo(d + t * .05, t * .2); x.bezierCurveTo(d + t * .6, t * .12, d + t * .4, t * .88, d + t * .95, t * .8); x.stroke();
-        x.lineWidth = Math.max(1, t * .025);
-        x.beginPath(); x.moveTo(d + t * .05, t * .36); x.bezierCurveTo(d + t * .5, t * .3, d + t * .35, t * .95, d + t * .8, t * .97); x.stroke();
-      }
-      for (const [mx, my] of [[t * .5, 0], [t * .5, t], [0, t * .5], [t, t * .5]]) {
-        const r = t * .07; x.beginPath(); x.moveTo(mx, my - r); x.lineTo(mx + r, my); x.lineTo(mx, my + r); x.lineTo(mx - r, my); x.closePath(); x.fill();
-      }
-    } else if (jenis === 'truntum') {
-      // Truntum: bunga kecil bertebaran, lambang cinta yang tumbuh kembali
-      const t = Math.round(96 * sk);
-      c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.4 * sk);
-      const bunga = (cx, cy, r) => {
-        for (const dx of [-t, 0, t]) for (const dy of [-t, 0, t]) {
-          for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; x.beginPath(); x.arc(cx + dx + Math.cos(a) * r, cy + dy + Math.sin(a) * r, r * .42, 0, Math.PI * 2); x.stroke(); }
-          x.beginPath(); x.arc(cx + dx, cy + dy, r * .3, 0, Math.PI * 2); x.fill();
-        }
-      };
-      bunga(t * .25, t * .25, t * .1); bunga(t * .75, t * .75, t * .1);
-      for (const [px, py] of [[t * .75, t * .22], [t * .25, t * .78]]) { x.beginPath(); x.arc(px, py, t * .025, 0, Math.PI * 2); x.fill(); }
-    } else if (jenis === 'kawung') {
-      const t = Math.round(128 * sk), u = t / 48;
-      c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.6 * sk);
-      const elips = (cx, cy, rx, ry) => { x.beginPath(); x.ellipse(cx * u, cy * u, rx * u, ry * u, 0, 0, Math.PI * 2); x.stroke(); };
-      for (const [dx, dy] of [[0, 0], [48, 0], [0, 48], [48, 48]]) {
-        elips(24 + dx - 24, 10 + dy - 24, 7, 10); elips(24 + dx - 24, 38 + dy - 24, 7, 10);
-        elips(10 + dx - 24, 24 + dy - 24, 10, 7); elips(38 + dx - 24, 24 + dy - 24, 10, 7);
-      }
-      elips(24, 10, 7, 10); elips(24, 38, 7, 10); elips(10, 24, 10, 7); elips(38, 24, 10, 7);
-      x.beginPath(); x.arc(24 * u, 24 * u, 2.2 * u, 0, Math.PI * 2); x.fill();
+    } else if (jenis === 'gorga') {
+      // Gorga simeol-meol: sulur berpilin berbentuk S, ukiran rumah adat Batak
+      const t = Math.round(110 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 2 * sk); x.lineCap = 'round';
+      const pilin = (ox, oy, a0, r) => { x.beginPath(); for (let i = 0; i <= 56; i++) { const a = a0 - i * .2, rr = r * (1 - i / 64); x.lineTo(ox + Math.cos(a) * rr, oy + Math.sin(a) * rr); } x.stroke(); };
+      const es = (cx, cy, r, putar) => ulang(x, t, t, () => { x.save(); x.translate(cx, cy); x.rotate(putar); pilin(-r, 0, 0, r); pilin(r, 0, Math.PI, r); x.restore(); });
+      es(t * .25, t * .28, t * .11, 0); es(t * .75, t * .78, t * .11, Math.PI / 2);
+    } else if (jenis === 'ipon') {
+      // Ipon-ipon: gigi segitiga berderet, pinggiran gorga
+      const w = Math.round(32 * sk), h = Math.round(64 * sk); c.width = w; c.height = h; x.lineWidth = Math.max(1, 1.4 * sk); x.lineJoin = 'round';
+      x.beginPath(); x.moveTo(0, h * .05); x.lineTo(w / 2, h * .38); x.lineTo(w, h * .05); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(0, h * .47); x.lineTo(w, h * .47); x.stroke();
+      x.beginPath(); x.moveTo(0, h * .92); x.lineTo(w / 2, h * .58); x.lineTo(w, h * .92); x.stroke();
+    } else if (jenis === 'ulos') {
+      // Ulos ragi hotang: garis tenun dengan deretan ketupat kecil
+      const w = Math.round(64 * sk), h = Math.round(32 * sk), g = Math.max(1, 1.2 * sk); c.width = w; c.height = h; x.lineWidth = g;
+      for (const f of [.06, .14, .86, .94]) { x.beginPath(); x.moveTo(w * f, 0); x.lineTo(w * f, h); x.stroke(); }
+      x.fillRect(w * .3, 0, g * 2, h); x.fillRect(w * .7 - g * 2, 0, g * 2, h);
+      x.beginPath(); x.moveTo(w * .5, h * .1); x.lineTo(w * .6, h * .5); x.lineTo(w * .5, h * .9); x.lineTo(w * .4, h * .5); x.closePath(); x.fill();
+    } else if (jenis === 'desa') {
+      // Desa na ualu: bintang delapan arah mata angin dalam kepercayaan Batak
+      const t = Math.round(96 * sk); c.width = t; c.height = t; x.lineWidth = Math.max(1, 1.5 * sk); x.lineJoin = 'round';
+      const bintang = (cx, cy, r) => ulang(x, t, t, () => {
+        for (const p of [0, Math.PI / 4]) { x.beginPath(); for (let i = 0; i < 4; i++) { const a = p + i * Math.PI / 2; x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } x.closePath(); x.stroke(); }
+        x.beginPath(); x.arc(cx, cy, r * .22, 0, Math.PI * 2); x.fill();
+      });
+      bintang(t * .25, t * .25, t * .17); bintang(t * .75, t * .75, t * .17);
     } else if (jenis === 'aksara') {
       const n = 4, sel_ = Math.round(78 * sk), t = sel_ * n;
       c.width = t; c.height = t;
@@ -2050,7 +2032,7 @@ Somba marhula-hula, elek marboru, manat mardongan tubu.</textarea>
   // Kepekatan bawaan tiap pola: pola garis yang rapat (Mega Mendung, Rereng) lebih tipis,
   // siluet yang renggang (Kujang) lebih pekat, supaya semuanya tampak sama samarnya.
   // Kalau pengguna menggeser slider, nilainya diingat untuk pola itu saja.
-  const OP_POLA = { keris: 20, parang: 14, kawung: 11, truntum: 14, aksara: 14 }, opDipilih = {};
+  const OP_POLA = { gorga: 16, ipon: 12, ulos: 12, desa: 14, aksara: 14 }, opDipilih = {};
   const isiPola = () => {
     tekan($('g-pola'), 'pola', st.pola);
     if (st.pola !== 'tidak') {

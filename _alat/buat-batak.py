@@ -517,5 +517,8 @@ rep("'%cꦲꦏ꧀ꦱꦫ ꦗꦮ%c", f"'%c{JUDUL}%c")
 rep('/* Paribasan */', '/* Kepala bagian umpasa */')
 sisa = re.findall('[ꦀ-꧟]+', s)
 assert not sisa, ('masih ada aksara Jawa', sisa[:10])
+# Motif khas Batak untuk pola editor dan latar bagian Huruf
+import motif
+s = motif.pasang(s, 'batak', '#2b1d18')
 open(TUJUAN, 'w').write(s)
 print('selesai', len(s))
