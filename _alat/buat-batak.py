@@ -158,7 +158,9 @@ rep('<p class="salam"><span class="aks" lang="jv-Java">ꦱꦸꦒꦼꦁ ꦫꦮꦸ
     f'<p class="salam"><span class="aks" lang="bbc-Batk">{SALAM}</span> Horas!</p>')
 rep('<h1>Alih aksara <i>Jawa</i></h1>', '<h1>Alih aksara <i>Batak</i></h1>')
 rep('<a href="#paribasan">Paribasan</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../sunda/">Aksara Sunda</a>',
-    '<a href="#umpasa">Umpasa</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a class="ganti-basa" href="../jawa/">Aksara Jawa</a>')
+    '<a href="#umpasa">Umpasa</a><a href="#huruf">Huruf</a><a href="#tanya">Tanya jawab</a><a href="belajar/">Belajar</a><a class="ganti-basa" href="../jawa/">Aksara Jawa</a>')
+# Tautan ke Belajar surat Batak (bagian JAWA-SAJA untuk Belajar Jawa sudah dibuang)
+rep('<li class="teks"><a href="dokumen/">Dokumen</a></li>', '<li class="teks"><a href="dokumen/">Dokumen</a></li><li class="teks"><a href="belajar/">Belajar</a></li>')
 rep('<p class="lead">Ketik dalam huruf Latin, aksara Jawa langsung muncul, lengkap dengan pasangan dan sandhangan. Bisa juga sebaliknya, dari aksara ke Latin.</p>',
     '<p class="lead">Ketik dalam huruf Latin, surat Batak langsung muncul: Toba, Karo, Simalungun, Angkola-Mandailing, atau Pakpak. Bisa juga sebaliknya, dari aksara ke Latin.</p>')
 seg = json.loads(subprocess.check_output(['node', '-e', 'const B=require(%s);console.log(JSON.stringify(B.analisis("Surat Batak").map(s=>[s.a,s.l])))' % json.dumps(MESIN)]))
@@ -390,6 +392,7 @@ HURUF_HTML = f'''<section class="ref" id="huruf"><div class="wrap">
     <h2>Huruf surat Batak</h2>
     <span class="aks" aria-hidden="true">{JUDUL}</span>
     <p class="cat">Huruf di bawah mengikuti ragam yang dipilih di alat: <b class="nama-ragam">Toba</b>. Klik huruf untuk menambahkannya ke kotak Latin.</p>
+    <p class="cat">Ingin belajar dari dasar? Ikuti <a href="belajar/">6 pelajaran surat Batak</a>, lengkap dengan latihan.</p>
   </div>
   <h3>Ina ni surat <span class="aks" aria-hidden="true">{INA}</span><small>aksara dasar, masing-masing berbunyi vokal a</small></h3>
   <div class="grid" id="g-wyanjana"></div>

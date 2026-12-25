@@ -1,0 +1,108 @@
+slug: umpasa
+nama: Membaca umpasa
+label: umpasa
+nama_panjang: Membaca umpasa dan ungkapan Batak dalam surat Batak
+judul: Membaca Umpasa Batak dalam Surat Batak: Dalihan Na Tolu, Horas, dan Mejuah-juah
+deskripsi: Pelajaran 6 belajar surat Batak: membaca umpasa dan ungkapan Batak seperti Dalihan Na Tolu, Sahat-sahat ni solu, dan Mejuah-juah dalam surat Batak, dengan spasi atau tanpa spasi, lengkap dengan arti dan latihan interaktif. Gratis.
+ajarkan: Membaca kalimat dan umpasa Batak dalam surat Batak
+ringkas: Semua pelajaran dipakai sekaligus: membaca umpasa Toba, salam Angkola-Mandailing, dan salam Karo, dengan atau tanpa spasi.
+h1: Membaca umpasa
+lead: <i>Umpasa</i> adalah pantun dan ungkapan adat Batak yang diucapkan dalam pesta dan upacara. Kalimatnya pendek dan memakai hampir semua yang sudah kamu pelajari, jadi cocok untuk <b>latihan membaca</b>.
+=== isi
+  <section>
+    <h2>Cara membaca kalimat panjang</h2>
+    <div class="aturan">
+      <div><h3><span class="no">1</span>Cari ina ni surat</h3><p>Setiap ina ni surat adalah awal suku kata. Baca satu per satu dari kiri.</p></div>
+      <div><h3><span class="no">2</span>Lihat tanda sesudahnya</h3><p>Anak ni surat mengubah vokal. Hamisaran dan tanda h menutup suku kata dengan <i>ng</i> dan <i>h</i>.</p></div>
+      <div><h3><span class="no">3</span>Pangolat menutup suku kata</h3><p>Aksara berpangolat adalah konsonan penutup. Ingat, tanda vokal suku kata itu ada pada konsonan penutupnya.</p></div>
+    </div>
+    <p class="cat">Pustaha biasanya ditulis tanpa spasi, kadang dengan <i>bindu</i> sebagai tanda baca. Surat Batak tidak punya angka sendiri; bilangan ditulis dengan kata.</p>
+  </section>
+
+  <section>
+    <h2>Enam umpasa dan ungkapan</h2>
+    <p>Coba baca aksaranya dulu, baru buka bacaan dan artinya. Pilih <b>Tanpa spasi</b> untuk berlatih membaca seperti pustaha.</p>
+    <div class="seg-pb" role="group" aria-label="Cara menulis">
+      <button type="button" class="biasa" data-spasi="1" aria-pressed="true">Dengan spasi</button>
+      <button type="button" class="biasa" data-spasi="0" aria-pressed="false">Tanpa spasi</button>
+    </div>
+    <ol class="paribasan" id="daftar-pb"></ol>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>1 · Umpasa mana ini?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="arti">
+      <div class="latihan-kepala"><h3>2 · Apa artinya?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tradisional">
+      <div class="latihan-kepala"><h3>3 · Baca tanpa spasi</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Selamat, kamu sudah menyelesaikan semua pelajaran!</b> Lanjutkan dengan menulis umpasa favoritmu di alat, atau buat dokumen lengkap di <a href="../../dokumen/">Dokumen surat Batak</a>.</p>
+      <a class="tombol" href="../../#umpasa">Lihat umpasa di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara } = window.AksaraBatak;
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const NAMA = { toba: 'Toba', karo: 'Karo', mandailing: 'Angkola-Mandailing' };
+  const aks = (p, spasi) => alihAksara(p[0], { spasi, ragam: p[3] });
+
+  const PB = [
+    ['Somba marhula-hula, elek marboru, manat mardongan tubu.', 'Hormat kepada pihak keluarga pemberi istri (hula-hula), berlaku kasih kepada pihak keluarga penerima istri (boru), dan berhati-hati kepada saudara semarga (dongan tubu).', 'Dalihan Na Tolu, falsafah kekerabatan Batak Toba', 'toba'],
+    ['Hagabeon, hamoraon, hasangapon', 'Tiga cita-cita hidup orang Batak: punya keturunan, berkecukupan, dan dihormati.', 'Nilai hidup Batak Toba', 'toba'],
+    ['Sahat-sahat ni solu, sahat ma tu bontean; leleng ma hita mangolu, sahat ma tu panggabean.', 'Sampailah perahu ke tambatannya; panjanglah umur kita, sampai pada kebahagiaan dan keturunan yang banyak.', 'Umpasa Toba, doa penutup dalam acara adat', 'toba'],
+    ['Anakkon hi do hamoraon di ahu', 'Anakku adalah kekayaanku. Anak lebih berharga daripada harta.', 'Ungkapan Batak Toba', 'toba'],
+    ['Horas tondi madingin, pir tondi matogu.', 'Semoga jiwa sejuk dan tenteram, semangat teguh dan kuat.', 'Ucapan selamat Angkola-Mandailing', 'mandailing'],
+    ['Mejuah-juah kita kerina!', 'Semoga kita semua sehat dan sejahtera. Salam khas orang Karo.', 'Salam Karo', 'karo']
+  ];
+
+  const daftar = document.getElementById('daftar-pb');
+  const gambar = spasi => {
+    daftar.innerHTML = PB.map(p => `<li><span class="aks" lang="bbc-Batk">${aks(p, spasi)}</span><details><summary>Lihat bacaan dan arti</summary><i>${p[0]}</i><small>${p[1]}<br>${p[2]} · surat ${NAMA[p[3]]}</small></details></li>`).join('');
+  };
+  document.querySelectorAll('[data-spasi]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-spasi]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    gambar(b.dataset.spasi === '1');
+  }));
+  gambar(true);
+
+  const soalBaca = spasi => () => {
+    const p = pilih(PB), lain = acak(PB.filter(x => x !== p)).slice(0, 3);
+    return {
+      kunci: p[0] + spasi,
+      soal: `<span class="aks" lang="bbc-Batk" style="font-size:clamp(26px,5vw,40px)">${aks(p, spasi)}</span>`,
+      ket: (spasi ? 'Dibaca…' : 'Ditulis tanpa spasi. Dibaca…') + ` (surat ${NAMA[p[3]]})`,
+      pilihan: acak([p, ...lain]).map(x => ({ isi: `<i>${x[0]}</i>`, benar: x === p })),
+      pujian: `Benar! ${p[0]} ${p[1]}`,
+      koreksi: `Belum tepat. Itu ${p[0]} ${p[1]}`
+    };
+  };
+  latihan(document.getElementById('baca'), { jumlah: 6, buat: soalBaca(true) });
+
+  latihan(document.getElementById('arti'), {
+    jumlah: 6,
+    buat: () => {
+      const p = pilih(PB), lain = acak(PB.filter(x => x !== p)).slice(0, 2);
+      return {
+        kunci: p[0],
+        soal: `<span class="aks" lang="bbc-Batk" style="font-size:clamp(26px,5vw,40px)">${aks(p, true)}</span>`,
+        ket: 'Apa artinya?',
+        pilihan: acak([p, ...lain]).map(x => ({ isi: x[1], benar: x === p })),
+        pujian: `Benar! ${p[0]} (${p[2]})`,
+        koreksi: `Belum tepat. Itu ${p[0]}: ${p[1]}`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tradisional'), { jumlah: 6, buat: soalBaca(false) });

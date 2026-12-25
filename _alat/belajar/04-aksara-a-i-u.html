@@ -1,0 +1,107 @@
+slug: aksara-a-i-u
+nama: Aksara a, i, dan u
+label: aksara a i u
+nama_panjang: Aksara a, i, dan u: menulis vokal tanpa konsonan dalam surat Batak
+judul: Aksara A, I, dan U Surat Batak: Menulis Kata yang Dimulai dengan Vokal
+deskripsi: Pelajaran 4 belajar surat Batak: aksara a, i, dan u untuk vokal yang tidak didahului konsonan, kapan i dan u ditulis dengan a + tanda vokal, vokal berurutan seperti pada mauliate, contoh kata Batak Toba, dan latihan interaktif. Gratis.
+ajarkan: Aksara a, i, dan u dalam surat Batak Toba
+ringkas: Menulis vokal tanpa konsonan, seperti pada <i>ina</i>, <i>ulos</i>, <i>indahan</i>, dan <i>mauliate</i>.
+h1: Aksara a, i, dan u
+lead: Bagaimana menulis <i>ina</i> (ibu) atau <i>ompu</i> (leluhur), yang dimulai dengan vokal? Surat Batak punya tiga aksara vokal: <span class="aks">ᯀ</span> <i>a</i>, <span class="aks">ᯤ</span> <i>i</i>, dan <span class="aks">ᯥ</span> <i>u</i>. Aturan memakainya sederhana, tetapi ada satu hal yang perlu diingat.
+=== isi
+  <section>
+    <h2>Tiga aturan</h2>
+    <div class="aturan">
+      <div><h3><span class="no">1</span><i>a</i> selalu dengan aksara a</h3><p><i>ama</i> (ayah) <span class="aks" data-aks="ama"></span>, <i>ahu</i> (aku) <span class="aks" data-aks="ahu"></span>.</p></div>
+      <div><h3><span class="no">2</span><i>i</i> dan <i>u</i> di suku kata terbuka</h3><p>Bila suku katanya tidak ditutup konsonan, pakai aksara i atau u: <i>ina</i> (ibu) <span class="aks" data-aks="ina"></span>, <i>ulu</i> (kepala) <span class="aks" data-aks="ulu"></span>.</p></div>
+      <div><h3><span class="no">3</span>Selain itu: aksara a + tanda vokal</h3><p>Bunyi <i>o</i> dan <i>e</i>, juga <i>i</i> dan <i>u</i> di suku kata tertutup, ditulis dengan aksara a lalu tanda vokalnya: <i>ompu</i> <span class="aks" data-aks="ompu"></span>, <i>indahan</i> (nasi) <span class="aks" data-aks="indahan"></span>.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bandingkan</h2>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Suku kata pertama</th></tr></thead>
+      <tbody>
+        <tr><td><i>ito</i><br><small>saudara lain jenis</small></td><td class="aks" data-aks="ito"></td><td><i>i</i> terbuka: aksara i</td></tr>
+        <tr><td><i>indahan</i><br><small>nasi</small></td><td class="aks" data-aks="indahan"></td><td><i>in</i> tertutup: aksara a + uluwa</td></tr>
+        <tr><td><i>ulos</i><br><small>kain adat</small></td><td class="aks" data-aks="ulos"></td><td><i>u</i> terbuka: aksara u</td></tr>
+        <tr><td><i>unte</i><br><small>jeruk</small></td><td class="aks" data-aks="unte"></td><td><i>un</i> tertutup: aksara a + haborotan</td></tr>
+      </tbody>
+    </table>
+    <div class="catatan"><p><b>Vokal sesudah vokal.</b> Aturan yang sama berlaku untuk vokal di tengah kata yang tidak didahului konsonan. <i>Mauliate</i> (terima kasih) dibaca <i>ma-u-li-a-te</i>, sehingga memakai aksara u dan aksara a: <span class="aks" data-aks="mauliate"></span>.</p></div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>1 · Baca katanya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tulis">
+      <div class="latihan-kepala"><h3>2 · Pilih tulisan yang benar</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Tulis kata yang dimulai dengan vokal dan lihat aksaranya. Misalnya <i>mauliate inang</i>.</p>
+      <a class="tombol" href="../../?teks=mauliate%20inang#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara, analisis } = window.AksaraBatak;
+  const aks = w => alihAksara(w, { ragam: 'toba' });
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const KATA = [['ama', 'ayah'], ['ahu', 'aku'], ['ina', 'ibu'], ['ito', 'saudara lain jenis'], ['ise', 'siapa'], ['ulu', 'kepala'], ['ulos', 'kain adat'],
+    ['inganan', 'tempat'], ['indahan', 'nasi'], ['unte', 'jeruk'], ['ompu', 'leluhur'], ['ompung', 'kakek, nenek'], ['amang', 'bapak'], ['inang', 'ibu'], ['mauliate', 'terima kasih']];
+  const arti = ([, a]) => a ? ` (${a})` : '';
+  const TANDA = { a: '', i: 'ᯪ', u: 'ᯮ', o: 'ᯬ', e: 'ᯩ' };
+  // Pengecoh bacaan: vokal pertama diganti
+  const ubah = w => { const m = w.match(/[aiuoe]/); return w.slice(0, m.index) + pilih('aiuo'.replace(m[0], '').split('')) + w.slice(m.index + 1); };
+  const kumpul = w => {
+    const set = new Map([[aks(w), w]]);
+    for (let i = 0; set.size < 4 && i < 80; i++) { const x = ubah(w); if (!set.has(aks(x))) set.set(aks(x), x); }
+    return [...set.values()].slice(1);
+  };
+  // Pengecoh tulisan: bagian vokal pertama ditulis dengan cara yang keliru
+  const salah = w => {
+    const c = aks(w), awal = w.match(/^[aiuoe]/);
+    if (!awal) return kumpul(w).map(aks);
+    const v = awal[0], vp = c.startsWith('ᯀ') ? c.slice(0, 1 + (TANDA[v] ? 1 : 0)) : c[0], ekor = c.slice(vp.length);
+    const lain = new Set(['ᯂ' + TANDA[v], 'ᯀ' + TANDA[v], ...(v === 'i' ? ['ᯤ'] : v === 'u' ? ['ᯥ'] : [])].filter(x => x !== vp).map(x => x + ekor));
+    for (const x of kumpul(w)) { if (lain.size >= 3) break; lain.add(aks(x)); }
+    return [...lain].filter(x => x !== c).slice(0, 3);
+  };
+
+  latihan(document.getElementById('baca'), {
+    jumlah: 8,
+    buat: () => {
+      const k = pilih(KATA), w = k[0];
+      return {
+        kunci: w,
+        soal: `<span class="aks" lang="bbc-Batk">${aks(w)}</span>`,
+        ket: 'Kata ini dibaca…',
+        pilihan: acak([w, ...kumpul(w)]).map(x => ({ isi: `<i>${x}</i>`, benar: x === w })),
+        pujian: `Benar! Dibaca ${w}${arti(k)}.`,
+        koreksi: `Belum tepat. Dibaca ${w}${arti(k)}.`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tulis'), {
+    jumlah: 8,
+    buat: () => {
+      const k = pilih(KATA), w = k[0], c = aks(w);
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Mana tulisan yang benar untuk ${w}${arti(k)}?`,
+        pilihan: acak([c, ...salah(w)]).map(x => ({ isi: x, aks: true, benar: x === c })),
+        pujian: `Benar! ${w} ditulis ${c}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${c}.`
+      };
+    }
+  });
