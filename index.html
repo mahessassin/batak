@@ -1203,6 +1203,8 @@ Somba marhula-hula, elek marboru, manat mardongan tubu.</textarea>
     const k = rg.kons.k;
     const anak = contoh.map(([v, l]) => tile(window.AksaraBatak.alihAksara(l), l, (v === 'e' && rg.vokal.é === rg.vokal.e) ? `${nm.e} (e, é)` : nm[v]));
     if (window.AksaraBatak.ragam === 'simalungun') anak.push(tile(window.AksaraBatak.alihAksara('su'), 'su', 'tanda u untuk sa'));
+    // Unicode juga punya tanda e khusus Pakpak (U+1BE8); alat ini menulis e Pakpak dengan tanda e umum, kartunya menyisipkan tanda ini apa adanya
+    if (window.AksaraBatak.ragam === 'pakpak') anak.push(tile(k + '\u1BE8', 'ke', 'e Pakpak (bentuk lain)', k + '\u1BE8'));
     anak.push(tile(k + NG, 'kang', nm.ng), tile(k + H, 'kah', nm.h), tile(k + rg.mati, 'k', nm.mati));
     $('g-sandhangan').innerHTML = anak.join('');
     // Perbandingan lima ragam
